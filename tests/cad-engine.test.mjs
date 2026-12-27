@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {subtractBoxes,boredPlate,loft,volume,bounds,rotate,validateProfile} from '../dist/cad-engine.mjs';
+const near=(a,b,t=1e-6)=>assert(Math.abs(a-b)<t,a+' != '+b);
+near(volume(subtractBoxes(100,80,50)),400000);
+near(volume(subtractBoxes(100,80,50,[{x:0,y:0,z:0,w:20,d:30,h:50}])),370000);
+near(volume(subtractBoxes(100,80,50,[{x:50,y:0,z:20,w:20,d:30,h:40}])),391000);
+near(volume(subtractBoxes(100,80,50,[{x:0,y:0,z:0,w:20,d:30,h:50},{x:0,y:0,z:0,w:20,d:30,h:50}])),370000);
+near(volume(loft([[0,0],[100,0],[100,40],[40,40],[40,100],[0,100]],20)),128000);
+near(volume(loft([[-50,-50],[50,-50],[50,50],[-50,50]],100,.5,.5)),583333.3333333,.001);
+near(volume(boredPlate(100,100,20,10)),(10000-Math.PI*100)*20,30);
+near(rotate([1,0,0],[0,0,90])[1],1);
+assert.throws(()=>validateProfile([[0,0],[100,100],[0,100],[100,0]]));
+assert.deepEqual(bounds(subtractBoxes(100,80,50)).size,[100,80,50]);
+console.log('10 geometry tests passed');
